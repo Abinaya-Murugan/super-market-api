@@ -35,3 +35,18 @@ INSERT INTO product (name, description, price, category_id, quantity, image, is_
 ('Green Tea', 'Healthy green tea', 3.00, 'BV', 10, 'https://i.pinimg.com/originals/d3/85/ce/d385ce2cabe96a724807459a4190ea42.jpg', false, 3.00),
 ('Lays', 'Crispy and Crunchy Lays', 2.75, 'SN', 10, 'https://i.pinimg.com/originals/51/03/ea/5103eafab4a5d0d9152dc355069333d2.jpg', true, 2.50),
 ('Dairy Milk', 'Kuch achha ho jaaye, kuch meetha ho jaaye with Cadbury Dairy Milk', 4.00, 'SN', 10, 'https://i.pinimg.com/originals/2e/20/68/2e20684bf1861da5dd45d3b450e5dcc1.jpg', false, 4.00);
+
+CREATE TABLE IF NOT EXISTS users (
+                                     id INT AUTO_INCREMENT PRIMARY KEY,
+                                     name VARCHAR(255) UNIQUE,
+    password VARCHAR(255),
+    role VARCHAR(50),
+    email VARCHAR(255)
+    );
+
+
+-- Insert users with roles
+INSERT INTO users ( name, password, role, email) VALUES
+( 'admin', '$2a$12$NQidzdC4WkxQXskDx2.uPuFk0ZQ/GnhnuLSSeJjP11e9Mu.URdop6', 'ADMIN,USER', 'admin@example.com'), -- password: admin
+( 'user1', '$2a$12$SL1oRkbiOcOZy1oMJFNCZesPntDAvk3yr.pS3QD6b8Ux2bXk5q2KK', 'USER', 'user1@example.com'), -- password: user1
+( 'user2', '$2a$12$SL1oRkbiOcOZy1oMJFNCZesPntDAvk3yr.pS3QD6b8Ux2bXk5q2KK', 'USER', 'user2@example.com'); -- password: user2

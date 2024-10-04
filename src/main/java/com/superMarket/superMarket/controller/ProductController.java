@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = {"http://localhost:3000","https://192.168.1.3:3000"})
+@CrossOrigin(origins = {"http://localhost:3000","http://192.168.1.7:3000","https://192.168.1.7:3000"})
 @RequestMapping("/products")
 public class ProductController {
     @Autowired
