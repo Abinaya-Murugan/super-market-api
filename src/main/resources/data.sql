@@ -48,5 +48,5 @@ CREATE TABLE IF NOT EXISTS users (
 -- Insert users with roles
 INSERT INTO users ( name, password, role, email) VALUES
 ( 'admin', '$2a$12$NQidzdC4WkxQXskDx2.uPuFk0ZQ/GnhnuLSSeJjP11e9Mu.URdop6', 'ADMIN,USER', 'admin@example.com'), -- password: admin
-( 'user1', '$2a$12$SL1oRkbiOcOZy1oMJFNCZesPntDAvk3yr.pS3QD6b8Ux2bXk5q2KK', 'USER', 'user1@example.com'), -- password: user1
-( 'user2', '$2a$12$SL1oRkbiOcOZy1oMJFNCZesPntDAvk3yr.pS3QD6b8Ux2bXk5q2KK', 'USER', 'user2@example.com'); -- password: user2
+( 'user1', '$2a$12$lXhhRVQ5f1ZS.8uPW5v6T.G9u/ZISvVygJWDs.9D4fjMwAppe73.6', 'USER', 'user1@example.com'), -- password: user1
+( 'user2', '$2a$12$YzS.vyrSRx49NngwdlC2jOLLdEP/yYB7Px96qH85JU98x1f9ErFQ6', 'USER', 'user2@example.com'); -- password: user2

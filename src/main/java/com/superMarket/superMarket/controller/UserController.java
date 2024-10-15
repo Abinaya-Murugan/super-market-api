@@ -10,6 +10,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -43,21 +44,23 @@ public class UserController {
         return new ResponseEntity<>(userRepository.save(user), HttpStatus.CREATED);
     }
 
+
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Users loginRequest) {
         System.out.println("Login request: " + loginRequest.getUserName()+"  "+loginRequest.getPassword());
         boolean isAuthenticated = authenticate(loginRequest);
         System.out.println("isAuthenticated"+isAuthenticated);
         if (isAuthenticated) {
-            return ResponseEntity.ok("Login successful");
+            return ResponseEntity.ok(userRepository.findByEmail(loginRequest.getEmail()));
         } else {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
         }
     }
 
     public boolean authenticate(Users loginRequest) {
-        Optional<Users> userOptional = userRepository.findByUsername(loginRequest.getUserName());
-
+        Optional<Users> userOptional = userRepository.findByEmail(loginRequest.getEmail());
+        System.out.println(userOptional.isPresent());
         if (userOptional.isPresent()) {
             Users user = userOptional.get();
             return passwordEncoder.matches(loginRequest.getPassword(), user.getPassword());
