@@ -1,51 +1,39 @@
 package com.superMarket.superMarket.service;
 
-import com.superMarket.superMarket.domain.Users;
+import com.superMarket.superMarket.model.Users;
 import com.superMarket.superMarket.repo.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Optional;
-import java.util.stream.Collectors;
+public class UserService {
 
-@Service
-public class UserService implements UserDetailsService {
+    UserRepository userRepository;
 
-    @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Users users= userRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException(username));
-        Collection<SimpleGrantedAuthority> authorities = getRole(users).stream()
-                .map(role -> new SimpleGrantedAuthority(""+role))
-                .collect(Collectors.toList());
-        System.out.println(".."+users.getUserName());
-        return new User(users.getUserName(), users.getPassword(), authorities);
-    }
-
-    @Autowired
-    private UserRepository userRepository;
-
-    UserService(UserRepository userRepository)
-    {
+    UserService (UserRepository userRepository){
         this.userRepository = userRepository;
     }
 
-    Collection<String> getRole(Users users)
-    {
-        ArrayList<String> roles = new ArrayList<>();
-        if(users.getRole()=="null")
-            return roles;
-        for(String role: users.getRole().split(","))
-            roles.add(role);
-        return roles;
+    Iterable<Users> getAllUsers(){
+        return userRepository.findAll();
     }
 
+    Iterable<Users> getUserById(Long userId){
+        return userRepository.findAll().stream().filter(user -> user.getId().equals(userId)).toList();
+    }
+
+    Iterable<Users> getUserByPhoneNumber(String phoneNumber){
+        return userRepository.findAll().stream().filter(user -> user.getPhoneNumber().equals(phoneNumber)).toList();
+    }
+
+    Users createUser(Users user){
+        if(user.getName() == null || user.getPhoneNumber() == null){
+            throw new IllegalArgumentException("Name and Phone Number cannot be null");
+        }
+        if(getUserByPhoneNumber(user.getPhoneNumber()).iterator().hasNext()){
+            throw new IllegalArgumentException("User with this phone number already exists");
+        }
+        if(user.getPhoneNumber().length() != 10){
+            throw new IllegalArgumentException("Phone Number must be 10 digits");
+        }
+
+        return userRepository.save(user);
+    }
 }

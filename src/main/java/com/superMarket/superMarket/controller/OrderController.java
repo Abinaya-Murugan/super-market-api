@@ -1,7 +1,7 @@
 package com.superMarket.superMarket.controller;
 
-import com.superMarket.superMarket.domain.Orders;
-import com.superMarket.superMarket.service.OrdersService;
+import com.superMarket.superMarket.model.Order;
+import com.superMarket.superMarket.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,30 +9,44 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = {"http://localhost:3000","http://192.168.1.7:3000"})
 @RequestMapping("/orders")
 public class OrderController {
-    private final OrdersService ordersService;
+    OrderService orderService;
 
-    @Autowired
-    public OrderController(OrdersService orderService) {
-        this.ordersService = orderService;
+    OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    @GetMapping("/{userId}")
+    public ResponseEntity<List<Order>> getOrdersByUserId(@PathVariable Long userId) {
+        List<Order> orders = orderService.getOrdersByUserId(userId);
+        return ResponseEntity.ok(orders);
+    }
+
+    @GetMapping("/order/{orderId}")
+    public ResponseEntity<Order> getOrderById(@PathVariable Long orderId) {
+        Order order = orderService.getOrderByOrderId(orderId);
+        if (order != null) {
+            return ResponseEntity.ok(order);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @PostMapping
-    public ResponseEntity<Orders> createOrder(@RequestBody Orders order) {
-        return ResponseEntity.ok(ordersService.create(order));
+    public ResponseEntity<Order> createOrder(@RequestBody Order order) {
+        try {
+            Order createdOrder = orderService.createOrder(order);
+            return ResponseEntity.ok(createdOrder);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(null);
+        }
     }
 
     @GetMapping
-    public ResponseEntity<List<Orders>> getOrders()
-    {
-        return ResponseEntity.ok(ordersService.getOrders());
+    public ResponseEntity<List<Order>> getAllOrders() {
+        List<Order> orders = orderService.getAllOrders();
+        return ResponseEntity.ok(orders);
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Orders> modifyOrders(@PathVariable int id, @RequestBody Orders orders)
-    {
-        return ResponseEntity.ok(ordersService.modifyProduct(id,orders));
-    }
 }

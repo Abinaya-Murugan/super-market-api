@@ -1,13 +1,14 @@
 package com.superMarket.superMarket.repo;
 
-import com.superMarket.superMarket.domain.Product;
-import com.superMarket.superMarket.domain.ProductCategory;
+import com.superMarket.superMarket.model.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
 
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
-public interface ProductRepository extends CrudRepository<Product,Integer> {
-    Optional<Product> findByName(String name);
-    List<Product> findByCategoryId(ProductCategory productCategory);
+@Repository
+public interface ProductRepository extends JpaRepository<Product, Long> {
 }
