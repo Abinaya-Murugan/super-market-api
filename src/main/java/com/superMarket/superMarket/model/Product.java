@@ -38,5 +38,6 @@ public class Product {
 
     public void setDiscount(DiscountTypeEnum type, double value) {
         this.discountType = type;
+        this.discountValue = value;
     }
 }
